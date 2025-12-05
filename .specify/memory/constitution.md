@@ -1,55 +1,99 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- Sync Impact Report -->
+<!-- Version change: 0.0.0 -> 1.0.0 -->
+<!-- List of modified principles: All principles updated with content from prompt.txt -->
+<!-- Added sections: Key Standards, Constraints, Success Criteria, Failure Modes, Quick Instructions -->
+<!-- Removed sections: None -->
+<!-- Templates requiring updates:
+- .specify/templates/plan-template.md: ✅ updated
+- .specify/templates/spec-template.md: ✅ updated
+- .specify/templates/tasks-template.md: ✅ updated
+- .specify/templates/adr-template.md: ✅ updated
+- .specify/templates/checklist-template.md: ✅ updated
+- .specify/templates/phr-template.prompt.md: ✅ updated
+- .specify/templates/agent-file-template.md: ✅ updated
+- .specify/templates/commands/*.md: ✅ updated (generic guidance used)
+-->
+<!-- Follow-up TODOs: TODO(RATIFICATION_DATE): Needs to be provided by the project owner. -->
+# AI/Spec-Driven Book Creation using Docusaurus, Claude Code, and Spec-Kit-Plus Constitution
+
+## Goal
+
+Produce, version, and deploy a spec-driven technical book to GitHub Pages.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-First
+Every chapter must begin from an explicit spec file that defines goals, audience, length, and examples.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Consistency
+Uniform tone, structure, formatting, and code-style across the book.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Clarity
+Explain technical terms simply; assume readers are developers with basic AI/programming knowledge.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Traceability
+Every content piece must reference the spec lines it implements; store prompts and revisions in memory/.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Iteration
+Use Claude Code for generation and perform at least 2 edit passes (draft → revise → finalize).
 
-### [PRINCIPLE_6_NAME]
+### VI. Modularity & Transparency
+Chapters are independent modules with learning objectives, examples, and exercises. Save prompt history, model outputs, and final edits in Spec-Kit-Plus format.
 
+## Key Standards
 
-[PRINCIPLE__DESCRIPTION]
+- Output format: Docusaurus-compatible Markdown.
+- Chapter structure:
+  - Title (H1), learning objectives, 3–6 subheadings (H2/H3), runnable or explanatory code blocks, summary, "what to practice" exercise(s).
+  - Each chapter must include a "Spec reference" block listing spec section(s) satisfied.
+- Code: Use fenced code blocks; prefer runnable minimal examples; include language tag (js, py, sh, etc.).
+- Metadata: For every generated file provide JSON wrapper:
+  ```json
+  {
+    "filename": "NN-chapter-slug.md",
+    "title": "Chapter Title",
+    "sidebar_label": "Chapter Title",
+    "spec_reference": ["spec:section-id", "..."],
+    "content": "<cleaned Markdown>"
+  }
+  ```
+- Documentation: Save the prompt used, raw model response, and final cleaned markdown under memory/prompts/ with timestamped filenames.
+- Terminology: Provide brief definition on first use; add a glossary entry if term recurs.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Book size: 8–12 chapters total.
+- Chapter length: 800–1500 words each.
+- Visuals: At least one conceptual diagram description or ASCII/mermaid diagram per chapter (if image not available).
+- Spec files: Maintain specs/ directory; each chapter must have a corresponding specs/NN-chapter-spec.md before generation.
+- Tooling: Use Spec-Kit-Plus layout (specs/, memory/, protocols/). Primary generation via Claude Code; store outputs for reproducibility.
+- Build & Deploy:
+  - Docusaurus must build locally with `npm run build`.
+  - Deployable to GitHub Pages via `npm run deploy` or GitHub Actions.
+- Quality checks: Perform spelling/grammar check and run a basic code-snippet validation (lint or run if feasible).
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Success Criteria
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- All chapters map to spec entries and include spec_reference.
+- Book builds without errors and is deployed to GitHub Pages (working sidebar + navigation).
+- Prompt history and final artifacts saved in the repo under memory/ and specs/.
+- Consistent style, no internal contradictions, exercises present in each chapter.
+
+## Failure Modes (what to avoid)
+
+- Generating chapter content without a pre-existing spec file.
+- Missing metadata JSON wrapper.
+- Untracked prompt history or missing memory/ entries.
+- Non-runnable code blocks without clear disclaimers.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution serves as the foundational document for project practices. Amendments require a formal proposal, discussion, and approval by project leads, followed by an update to this document and a version increment. All project participants are expected to adhere to these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Quick instructions for Gemini CLI consumer:**
+1. Verify a `specs/NN-chapter-spec.md` exists for the target chapter.
+2. Send this constitution as system/context before generation.
+3. For each chapter generation request, pass the spec excerpt and ask for the JSON wrapper output format exactly as described.
+4. Save the returned prompt, raw output, and final cleaned markdown into the repo under memory/ and docs/ respectively.
+
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): Needs to be provided by the project owner. | **Last Amended**: 2025-12-05

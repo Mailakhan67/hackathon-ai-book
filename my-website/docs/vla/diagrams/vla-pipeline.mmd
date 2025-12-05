@@ -1,0 +1,46 @@
+graph TD
+    subgraph Human Interaction
+        A[User Command <br> (Voice/Text)]
+    end
+
+    subgraph Language Processing
+        B(Speech Recognition <br> (ASR))
+        C{Natural Language <br> Understanding (NLU)}
+        D[Action Grounding]
+    end
+
+    subgraph Perception
+        E[Robot Sensors <br> (e.g., Camera)]
+        F(Visual Processing <br> & Object Detection)
+        G[World Model <br> (Object Locations, States)]
+    end
+
+    subgraph Action & Control
+        H{Cognitive Planning <br> (Task & Motion)}
+        I[Robot Actuators <br> (e.g., Arm, Wheels)]
+    end
+
+    A -- "Audio/Text Input" --> B
+    B -- "Text Transcript" --> C
+    C -- "Intent & Entities" --> D
+    D -- "Executable Actions" --> H
+
+    E -- "Visual Data" --> F
+    F -- "Object Detections <br> & Features" --> G
+    G -- "Environmental State" --> H
+    D -- "Context/Constraints" --> H
+
+    H -- "Low-level Commands" --> I
+    I -- "Physical Action" --> E
+    H -- "Feedback/Status" --> C
+    C -- "Clarification/Response" --> A
+
+    style A fill:#bbf,stroke:#333,stroke-width:2px
+    style B fill:#ccf,stroke:#333,stroke-width:2px
+    style C fill:#ddf,stroke:#333,stroke-width:2px
+    style D fill:#eef,stroke:#333,stroke-width:2px
+    style E fill:#f9f,stroke:#333,stroke-width:2px
+    style F fill:#fcf,stroke:#333,stroke-width:2px
+    style G fill:#fef,stroke:#333,stroke-width:2px
+    style H fill:#9cf,stroke:#333,stroke-width:2px
+    style I fill:#8af,stroke:#333,stroke-width:2px

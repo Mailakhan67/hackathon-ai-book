@@ -1,0 +1,10 @@
+graph TD
+    subgraph "ROS 2 System"
+        NodeA[Node A] -- Publish / Subscribe --> Topic1(Topic 1)
+        NodeB[Node B] -- Publish / Subscribe --> Topic1
+        NodeB -- Request / Reply --> Service1(Service 1)
+        Service1 -- Response --> NodeB
+        NodeC[Node C] -- Goal / Feedback / Result --> Action1(Action 1)
+        Action1 -- Feedback --> NodeC
+        Action1 -- Result --> NodeC
+    end

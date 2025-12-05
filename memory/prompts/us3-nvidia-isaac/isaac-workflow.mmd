@@ -1,0 +1,23 @@
+graph TD
+    subgraph Development & Training
+        A[AI/RL Engineer] --> B(Isaac Sim / Omniverse)
+        B -- Synthetic Data Generation --> C(Isaac Replicator)
+        B -- Parallel RL Training --> D(Isaac Gym)
+        C -- Labeled Data --> E[Perception Model Training]
+        D -- Learned Policy --> F[Control & Planning]
+    end
+
+    subgraph Deployment & Execution
+        G[Robot Hardware] --> H(Isaac ROS)
+        F -- Commands --> H
+        E -- Optimized Model --> H
+        H -- Real-time Inference --> G
+        H -- Low-latency Control --> G
+    end
+
+    B -- High-fidelity Sim --> G;
+    style A fill:#bbf,stroke:#333,stroke-width:2px
+    style E fill:#ccf,stroke:#333,stroke-width:2px
+    style F fill:#ddf,stroke:#333,stroke-width:2px
+    style G fill:#f9f,stroke:#333,stroke-width:2px
+    style H fill:#eef,stroke:#333,stroke-width:2px

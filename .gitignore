@@ -1,0 +1,26 @@
+# Node.js / Docusaurus
+node_modules/
+.docusaurus/
+build/
+yarn-error.log
+.env
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+
+# C#
+bin/
+obj/
+*.user
+*.suo
+packages/
+
+# Universal
+.DS_Store
+*.tmp
+.vscode/

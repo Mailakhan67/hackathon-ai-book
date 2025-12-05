@@ -1,0 +1,37 @@
+{
+  "extends": "@tsconfig/docusaurus/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@site/*": ["./*"]
+    }
+  },
+  "exclude": [".docusaurus", "build"]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// {
+//   // This file is not used in compilation. It is here just for a nice editor experience.
+//   "extends": "@docusaurus/tsconfig",
+//   "compilerOptions": {
+//     "baseUrl": "."
+//   },
+//   "exclude": [".docusaurus", "build"]
+// }
+
+
+
+

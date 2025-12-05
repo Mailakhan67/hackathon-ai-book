@@ -1,0 +1,67 @@
+graph TD
+    subgraph Human Operator
+        A[High-Level Command <br> (Voice/Text)]
+    end
+
+    subgraph Robot Brain (Software Stack)
+        subgraph Perception Layer
+            B(Sensor Data <br> (Cameras, LiDAR, IMU)) --> C{AI Perception <br> (NVIDIA Isaac, Object Detection, Pose Est.)}
+            C -- Visual Observations --> D[World Model & <br> State Estimation]
+        end
+
+        subgraph Language & Cognition Layer
+            A -- "NLU Input" --> E(VLA: Speech Rec. & NLU)
+            E -- Intent & Entities --> F{VLA: Cognitive Planner <br> (Task & Motion Planning)}
+            D -- World State --> F
+            F -- "Abstract Actions" --> G[Action Execution <br> & Control]
+            G -- Feedback/Status --> E
+        end
+
+        subgraph Control Layer
+            F -- Motion Trajectories --> H[Low-Level Control <br> (Whole-Body Control)]
+            H -- Joint Commands --> I[Robot Actuators <br> (Motors)]
+        end
+
+        subgraph Communication Middleware
+            J[ROS 2 Network]
+            C -- "Perception Msgs" --> J
+            E -- "NLU Results" --> J
+            F -- "Plan / Goal Msgs" --> J
+            G -- "Control Msgs" --> J
+            H -- "Actuator Cmds" --> J
+            I -- "Sensor Feedback" --> J
+            J -- "Inter-Module Comms" --> C
+            J -- "Inter-Module Comms" --> E
+            J -- "Inter-Module Comms" --> F
+            J -- "Inter-Module Comms" --> G
+            J -- "Inter-Module Comms" --> H
+            J -- "Inter-Module Comms" --> I
+        end
+    end
+
+    subgraph Physical Robot
+        I --> K[Physical Robot Hardware <br> (Humanoid)]
+        K -- Sensory Input --> B
+    end
+
+    subgraph Digital Twin / Simulation
+        L[Isaac Sim / Gazebo <br> (High-Fidelity Sim)] -- "Simulated Data" --> B
+        K <--> M[Digital Twin Model <br> (State Mirroring)]
+        M <--> L
+        L -- "Virtual Testing" --> G
+        K -- "Physical State" --> M
+    end
+
+    J -- "Sim/Real Data Flow" --> L
+    J -- "Monitoring Data" --> M
+    
+    style A fill:#bbf,stroke:#333,stroke-width:2px
+    style E fill:#ddf,stroke:#333,stroke-width:2px
+    style F fill:#eef,stroke:#333,stroke-width:2px
+    style G fill:#f9f,stroke:#333,stroke-width:2px
+    style H fill:#fcf,stroke:#333,stroke-width:2px
+    style I fill:#fef,stroke:#333,stroke-width:2px
+    style J fill:#ccc,stroke:#333,stroke-width:2px
+    style K fill:#9cf,stroke:#333,stroke-width:2px
+    style L fill:#8af,stroke:#333,stroke-width:2px
+    style M fill:#7df,stroke:#333,stroke-width:2px

@@ -1,0 +1,24 @@
+graph TD
+    subgraph Physical World
+        A[Physical Robot]
+    end
+
+    subgraph Digital World
+        B(Sensors Data)
+        C{Digital Twin Model}
+        D[Simulation Environment <br> (Gazebo/Unity)]
+        E(Actuator Commands)
+    end
+
+    A -- "Perception <br> (e.g., Camera, Lidar)" --> B
+    B -- "Data Processing/Fusion" --> C
+    C -- "State Update" --> D
+    D -- "Simulation" --> C
+    C -- "Decision Making/Control" --> E
+    E -- "Actuation" --> A
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style B fill:#bbf,stroke:#333,stroke-width:2px
+    style C fill:#ccf,stroke:#333,stroke-width:2px
+    style D fill:#ddf,stroke:#333,stroke-width:2px
+    style E fill:#eef,stroke:#333,stroke-width:2px
