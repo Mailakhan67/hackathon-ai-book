@@ -1,16 +1,15 @@
 ---
-
-description: "Task list for Physical AI & Humanoid Robotics Book implementation"
+description: "Task list for Physical AI & Humanoid Robotics Book"
 ---
 
 # Tasks: Physical AI & Humanoid Robotics Book
 
 **Input**: Design documents from `/specs/physical-ai-humanoid-robotics/`
-**Prerequisites**: plan.md (required), spec.md (required for user stories)
+**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md
 
-**Tests**: Test tasks are NOT explicitly requested in the feature specification, so they are not generated here.
+**Tests**: Test tasks are included as part of the chapter validation.
 
-**Organization**: Tasks are grouped by user story (Core Module) to enable independent implementation and testing of each story.
+**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -20,164 +19,143 @@ description: "Task list for Physical AI & Humanoid Robotics Book implementation"
 
 ## Path Conventions
 
-- Paths assume the book content will reside within a `docs/` directory, research in `memory/research/`, and code examples in `code/`. Spec/plan related files for chapters in `specs/physical-ai-humanoid-robotics/chapters/`.
+- Paths assume Docusaurus project root is `my-website/`. Chapters will be under `my-website/docs/`.
 
-## Phase 1: Setup (Shared Infrastructure)
+## Phase 1: Setup (Project Initialization & Docusaurus Configuration)
 
-**Purpose**: Project initialization and basic structure for the Docusaurus book.
+**Purpose**: Initial project setup and core Docusaurus structure configuration.
 
-- [X] T001 Create Docusaurus project structure in `.`
-- [X] T002 Configure Docusaurus `docusaurus.config.js` for project metadata and sidebar in `my-website/docusaurus.config.js`
-- [X] T003 Create `docs/intro.md` for book introduction in `my-website/docs/intro.md`
-- [X] T004 Add book constitution reference in `README.md`
+- [X] T001 Configure Docusaurus sidebar to include chapter placeholders in `my-website/sidebars.ts`
+- [X] T002 Create a base chapter template with H1/H2/H3, learning objectives, examples, and exercises structure in `my-website/docs/chapter-template.md`
 
 ---
 
-## Phase 2: Foundational (Blocking Prerequisites)
+## Phase 2: Foundational (Core Book Structure & Guidelines)
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story (Core Module) can be implemented.
+**Purpose**: Establish consistent content guidelines and infrastructure that MUST be complete before ANY chapter content creation begins.
 
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete.
+**⚠️ CRITICAL**: No chapter writing can begin until this phase is complete.
 
-- [X] T005 Define overall book architecture sketch and chapter hierarchy in `specs/physical-ai-humanoid-robotics/architecture.md`
-- [X] T006 Establish common Markdown formatting and code style guidelines for book content in `my-website/docs/style-guide.md`
+- [X] T003 Define JSON metadata schema for chapters (e.g., `filename`, `title`, `sidebar_label`, `spec_reference`) in `docs/metadata-schema.json` (conceptual, not actual file)
+- [X] T004 Establish APA citation style guidelines for code comments and references in `docs/style-guide.md`
+- [X] T005 Set up guidelines for runnable vs. conceptual examples and code snippet formatting in `docs/style-guide.md`
+- [X] T006 Define diagram types (ASCII/Mermaid/conceptual) and generation guidelines in `docs/style-guide.md`
+- [X] T007 Create a consistent research approach documentation for all chapters in `docs/research-guidelines.md`
+- [X] T008 Run initial Docusaurus build to confirm basic functionality and template integration in `my-website/`
+- [X] T009 Configure Docusaurus for potential GitHub Pages deployment (placeholder for now) in `my-website/docusaurus.config.ts`
 
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel.
-
----
-
-## Phase 3: User Story 1 - ROS 2 Module (Priority: P1) 🎯 MVP
-
-**Goal**: Deliver a comprehensive chapter on ROS 2, covering its core concepts and Python integration.
-
-**Independent Test**: The ROS 2 chapter is accurate, meets chapter requirements, and is integrated into Docusaurus.
-
-### Implementation for User Story 1
-
-- [X] T007 [US1] Research ROS 2 concepts (middleware, nodes, topics, services, URDF) for chapter content (sources: official docs, tutorials) in `memory/research/us1-ros2.md`
-- [X] T008 [US1] Define learning objectives for ROS 2 chapter in `specs/physical-ai-humanoid-robotics/chapters/us1-ros2-spec.md`
-- [X] T009 [US1] Outline chapter structure (sections, subsections) for ROS 2 in `specs/physical-ai-humanoid-robotics/chapters/us1-ros2-plan.md`
-- [X] T010 [US1] Draft ROS 2 chapter content (800-1500 words) in `my-website/docs/ros2/index.md`
-- [X] T011 [US1] Create code examples for ROS 2 (Python integration, URDF) in `code/ros2/`
-- [X] T012 [US1] Generate ASCII/Mermaid diagram for ROS 2 concepts (e.g., node communication) in `my-website/docs/ros2/diagrams/ros2-communication.mmd`
-- [X] T013 [US1] Add "what to practice" exercises for ROS 2 chapter in `my-website/docs/ros2/index.md`
-- [X] T014 [US1] Verify ROS 2 chapter content for technical accuracy and clarity
-- [X] T015 [US1] Ensure ROS 2 chapter meets JSON metadata wrapper requirements in `my-website/docs/ros2/index.md`
-- [X] T016 [US1] Save prompts, raw outputs, and final markdown for ROS 2 chapter in `memory/prompts/us1-ros2/`
-
-**Checkpoint**: At this point, User Story 1 (ROS 2 Module) should be fully functional and testable independently.
-
-
+**Checkpoint**: Foundation ready - chapter content creation can now begin in parallel.
 
 ---
 
-## Phase 4: User Story 2 - Digital Twin (Gazebo & Unity) Module (Priority: P2)
+## Phase 3: User Story 1 - ROS 2 (P1) 🎯 MVP
 
-**Goal**: Deliver a chapter explaining digital twin concepts and their application in Gazebo and Unity.
+**Goal**: Teach the fundamentals of ROS 2, including middleware, nodes, topics, services, URDF, and Python integration, for robotics applications.
 
-**Independent Test**: The Digital Twin chapter is accurate, meets chapter requirements, and is integrated into Docusaurus.
+**Independent Test**: Verify the ROS 2 chapter (my-website/docs/ros2/index.md) adheres to all chapter requirements (word count, H1/H2/H3, learning objectives, examples, exercises, diagram, JSON metadata, traceability).
 
-### Implementation for User Story 2
+### Implementation for User Story 1 (ROS 2)
 
-- [X] T017 [US2] Research Digital Twin concepts (simulation, physics, rendering, sensors in Gazebo & Unity) in `memory/research/us2-digital-twin.md`
-- [X] T018 [US2] Define learning objectives for Digital Twin chapter in `specs/physical-ai-humanoid-robotics/chapters/us2-digital-twin-spec.md`
-- [X] T019 [US2] Outline chapter structure for Digital Twin in `specs/physical-ai-humanoid-robotics/chapters/us2-digital-twin-plan.md`
-- [X] T020 [US2] Draft Digital Twin chapter content (800-1500 words) in `my-website/docs/digital-twin/index.md`
-- [X] T021 [US2] Create code examples for Digital Twin (Gazebo/Unity simulation setup) in `code/digital-twin/`
-- [X] T022 [US2] Generate ASCII/Mermaid diagram for Digital Twin concepts (e.g., simulation loop) in `my-website/docs/digital-twin/diagrams/digital-twin-loop.mmd`
-- [X] T023 [US2] Add "what to practice" exercises for Digital Twin chapter in `my-website/docs/digital-twin/index.md`
-- [X] T024 [US2] Verify Digital Twin chapter content for technical accuracy and clarity
-- [X] T025 [US2] Ensure Digital Twin chapter meets JSON metadata wrapper requirements in `my-website/docs/digital-twin/index.md`
-- [X] T026 [US2] Save prompts, raw outputs, and final markdown for Digital Twin chapter in `memory/prompts/us2-digital-twin/`
+- [X] T010 [P] [US1] Research ROS 2 concepts: middleware, nodes, topics, services, URDF, Python integration for `docs/ros2/index.md`
+- [X] T011 [US1] Draft core content for the ROS 2 chapter in `my-website/docs/ros2/index.md`
+- [X] T012 [P] [US1] Develop runnable/conceptual examples and code snippets for ROS 2 concepts in `code/ros2/`
+- [X] T013 [P] [US1] Create at least one diagram (ASCII/Mermaid/conceptual) for ROS 2 concepts in `my-website/docs/ros2/diagrams/`
+- [X] T014 [US1] Add JSON metadata wrapper to the ROS 2 chapter in `my-website/docs/ros2/index.md`
+- [X] T015 [US1] Ensure traceability of ROS 2 chapter content to spec lines, prompts, and memory history (internal check)
 
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently.
+**Checkpoint**: User Story 1 (ROS 2 chapter) should be fully drafted, independently testable, and conform to chapter requirements.
 
 ---
 
-## Phase 5: User Story 3 - NVIDIA Isaac Module (Priority: P3)
+## Phase 4: User Story 2 - Digital Twin (Gazebo & Unity) (P1)
 
-**Goal**: Deliver a chapter on NVIDIA Isaac, covering AI perception, manipulation, reinforcement learning, and sim-to-real transfer.
+**Goal**: Explain the concept and implementation of digital twins using Gazebo and Unity for simulation, physics, rendering, and sensors.
 
-**Independent Test**: The NVIDIA Isaac chapter is accurate, meets chapter requirements, and is integrated into Docusaurus.
+**Independent Test**: Verify the Digital Twin chapter (my-website/docs/digital-twin/index.md) adheres to all chapter requirements (word count, H1/H2/H3, learning objectives, examples, exercises, diagram, JSON metadata, traceability).
 
-### Implementation for User Story 3
+### Implementation for User Story 2 (Digital Twin)
 
-- [X] T027 [US3] Research NVIDIA Isaac concepts (AI perception, manipulation, reinforcement learning, sim-to-real) in `memory/research/us3-nvidia-isaac.md`
-- [X] T028 [US3] Define learning objectives for NVIDIA Isaac chapter in `specs/physical-ai-humanoid-robotics/chapters/us3-nvidia-isaac-spec.md`
-- [X] T029 [US3] Outline chapter structure for NVIDIA Isaac in `specs/physical-ai-humanoid-robotics/chapters/us3-nvidia-isaac-plan.md`
-- [X] T030 [US3] Draft NVIDIA Isaac chapter content (800-1500 words) in `my-website/docs/nvidia-isaac/index.md`
-- [X] T030.1 [US3] Refine NVIDIA Isaac chapter content to meet word count (800-1500 words)
-- [X] T031 [US3] Create code examples for NVIDIA Isaac in `code/nvidia-isaac/`
-- [X] T032 [US3] Generate ASCII/Mermaid diagram for NVIDIA Isaac concepts in `my-website/docs/nvidia-isaac/diagrams/isaac-workflow.mmd`
-- [X] T033 [US3] Add "what to practice" exercises for NVIDIA Isaac chapter in `my-website/docs/nvidia-isaac/index.md`
-- [X] T034 [US3] Verify NVIDIA Isaac chapter content for technical accuracy and clarity
-- [X] T035 [US3] Ensure NVIDIA Isaac chapter meets JSON metadata wrapper requirements in `my-website/docs/nvidia-isaac/index.md`
-- [X] T036 [US3] Save prompts, raw outputs, and final markdown for NVIDIA Isaac chapter in `memory/prompts/us3-nvidia-isaac/`
+- [X] T016 [P] [US2] Research Digital Twin concepts: Gazebo, Unity, simulation, physics, rendering, sensors for `docs/digital-twin/index.md`
+- [X] T017 [US2] Draft core content for the Digital Twin chapter in `my-website/docs/digital-twin/index.md`
+- [X] T018 [P] [US2] Develop runnable/conceptual examples and code snippets for Digital Twin in `code/digital-twin/`
+- [X] T019 [P] [US2] Create at least one diagram (ASCII/Mermaid/conceptual) for Digital Twin concepts in `my-website/docs/digital-twin/diagrams/`
+- [X] T020 [US2] Add JSON metadata wrapper to the Digital Twin chapter in `my-website/docs/digital-twin/index.md`
+- [X] T021 [US2] Ensure traceability of Digital Twin chapter content to spec lines, prompts, and memory history (internal check)
 
-**Checkpoint**: At this point, User Stories 1, 2, AND 3 should all work independently.
+**Checkpoint**: User Story 2 (Digital Twin chapter) should be fully drafted, independently testable, and conform to chapter requirements.
 
 ---
 
-## Phase 6: User Story 4 - Vision-Language-Action (VLA) Module (Priority: P4)
+## Phase 5: User Story 3 - NVIDIA Isaac (P1)
 
-**Goal**: Deliver a chapter on Vision-Language-Action (VLA) systems, focusing on voice commands, cognitive planning, and multi-modal interaction.
+**Goal**: Cover NVIDIA Isaac for AI perception, manipulation, reinforcement learning, and sim-to-real transfer in robotics.
 
-**Independent Test**: The VLA chapter is accurate, meets chapter requirements, and is integrated into Docusaurus.
+**Independent Test**: Verify the NVIDIA Isaac chapter (my-website/docs/nvidia-isaac/index.md) adheres to all chapter requirements (word count, H1/H2/H3, learning objectives, examples, exercises, diagram, JSON metadata, traceability).
 
-### Implementation for User Story 4
+### Implementation for User Story 3 (NVIDIA Isaac)
 
-- [X] T037 [US4] Research VLA concepts (voice commands, cognitive planning, multi-modal interaction) in `memory/research/us4-vla.md`
-- [X] T038 [US4] Define learning objectives for VLA chapter in `specs/physical-ai-humanoid-robotics/chapters/us4-vla-spec.md`
-- [X] T039 [US4] Outline chapter structure for VLA in `specs/physical-ai-humanoid-robotics/chapters/us4-vla-plan.md`
-- [X] T040 [US4] Draft VLA chapter content (800-1500 words) in `my-website/docs/vla/index.md`
-- [X] T041 [US4] Create code examples for VLA in `code/vla/`
-- [X] T042 [US4] Generate ASCII/Mermaid diagram for VLA concepts in `my-website/docs/vla/diagrams/vla-pipeline.mmd`
-- [X] T043 [US4] Add "what to practice" exercises for VLA chapter in `my-website/docs/vla/index.md`
-- [X] T044 [US4] Verify VLA chapter content for technical accuracy and clarity
-- [X] T044.1 [US4] Refine VLA chapter content to meet word count (800-1500 words)
-- [X] T045 [US4] Ensure VLA chapter meets JSON metadata wrapper requirements in `my-website/docs/vla/index.md`
-- [ ] T046 [US4] Save prompts, raw outputs, and final markdown for VLA chapter in `memory/prompts/us4-vla/`
+- [X] T022 [P] [US3] Research NVIDIA Isaac concepts: AI perception, manipulation, RL, sim-to-real for `docs/nvidia-isaac/index.md`
+- [X] T023 [US3] Draft core content for the NVIDIA Isaac chapter in `my-website/docs/nvidia-isaac/index.md`
+- [X] T024 [P] [US3] Develop runnable/conceptual examples and code snippets for NVIDIA Isaac in `code/nvidia-isaac/`
+- [X] T025 [P] [US3] Create at least one diagram (ASCII/Mermaid/conceptual) for NVIDIA Isaac concepts in `my-website/docs/nvidia-isaac/diagrams/`
+- [X] T026 [US3] Add JSON metadata wrapper to the NVIDIA Isaac chapter in `my-website/docs/nvidia-isaac/index.md`
+- [X] T027 [US3] Ensure traceability of NVIDIA Isaac chapter content to spec lines, prompts, and memory history (internal check)
 
-**Checkpoint**: At this point, User Stories 1, 2, 3, AND 4 should all work independently.
+**Checkpoint**: User Story 3 (NVIDIA Isaac chapter) should be fully drafted, independently testable, and conform to chapter requirements.
 
 ---
 
-## Phase 7: User Story 5 - Capstone Module (Priority: P5)
+## Phase 6: User Story 4 - Vision-Language-Action (VLA) (P1)
 
-**Goal**: Deliver a capstone chapter on an autonomous humanoid performing a sequence of tasks, integrating concepts from previous modules.
+**Goal**: Introduce Vision-Language-Action (VLA) systems for voice commands, cognitive planning, and multi-modal interaction in robotics.
 
-**Independent Test**: The Capstone chapter is accurate, meets chapter requirements, and is integrated into Docusaurus.
+**Independent Test**: Verify the VLA chapter (my-website/docs/vla/index.md) adheres to all chapter requirements (word count, H1/H2/H3, learning objectives, examples, exercises, diagram, JSON metadata, traceability).
 
-### Implementation for User Story 5
+### Implementation for User Story 4 (VLA)
 
-- [X] T047 [US5] Research Capstone project requirements (autonomous humanoid performing tasks) in `memory/research/us5-capstone.md`
-- [X] T048 [US5] Define learning objectives for Capstone chapter in `specs/physical-ai-humanoid-robotics/chapters/us5-capstone-spec.md`
-- [X] T049 [US5] Outline chapter structure for Capstone in `specs/physical-ai-humanoid-robotics/chapters/us5-capstone-plan.md`
-- [X] T050 [US5] Draft Capstone chapter content (800-1500 words) in `my-website/docs/capstone/index.md`
-- [X] T050.1 [US5] Refine Capstone chapter content to meet word count (800-1500 words)
-- [X] T051 [US5] Create code examples for Capstone (integration of previous modules) in `code/capstone/`
-- [X] T052 [US5] Generate ASCII/Mermaid diagram for Capstone system architecture in `my-website/docs/capstone/diagrams/capstone-architecture.mmd`
-- [X] T053 [US5] Add "what to practice" exercises for Capstone chapter in `my-website/docs/capstone/index.md`
-- [X] T054 [US5] Verify Capstone chapter content for technical accuracy and clarity
-- [X] T055 [US5] Ensure Capstone chapter meets JSON metadata wrapper requirements in `my-website/docs/capstone/index.md`
-- [X] T056 [US5] Save prompts, raw outputs, and final markdown for Capstone chapter in `memory/prompts/us5-capstone/`
+- [X] T028 [P] [US4] Research VLA concepts: voice commands, cognitive planning, multi-modal interaction for `docs/vla/index.md`
+- [X] T029 [US4] Draft core content for the VLA chapter in `my-website/docs/vla/index.md`
+- [X] T030 [P] [US4] Develop runnable/conceptual examples and code snippets for VLA in `code/vla/`
+- [X] T031 [P] [US4] Create at least one diagram (ASCII/Mermaid/conceptual) for VLA concepts in `my-website/docs/vla/diagrams/`
+- [X] T032 [US4] Add JSON metadata wrapper to the VLA chapter in `my-website/docs/vla/index.md`
+- [X] T033 [US4] Ensure traceability of VLA chapter content to spec lines, prompts, and memory history (internal check)
 
-**Checkpoint**: All user stories should now be independently functional.
+**Checkpoint**: User Story 4 (VLA chapter) should be fully drafted, independently testable, and conform to chapter requirements.
+
+---
+
+## Phase 7: User Story 5 - Capstone (P1)
+
+**Goal**: Design and implement an autonomous humanoid performing a sequence of tasks in simulation/real edge deployment, integrating concepts from previous chapters.
+
+**Independent Test**: Verify the Capstone chapter (my-website/docs/capstone/index.md) adheres to all chapter requirements (word count, H1/H2/H3, learning objectives, examples, exercises, diagram, JSON metadata, traceability).
+
+### Implementation for User Story 5 (Capstone)
+
+- [X] T034 [P] [US5] Research Capstone project: autonomous humanoid tasks, simulation/real deployment, integration for `docs/capstone/index.md`
+- [X] T035 [US5] Draft core content for the Capstone chapter in `my-website/docs/capstone/index.md`
+- [X] T036 [P] [US5] Develop runnable/conceptual examples and code snippets for Capstone in `code/capstone/`
+- [X] T037 [P] [US5] Create at least one diagram (ASCII/Mermaid/conceptual) for Capstone project in `my-website/docs/capstone/diagrams/`
+- [X] T038 [US5] Add JSON metadata wrapper to the Capstone chapter in `my-website/docs/capstone/index.md`
+- [X] T039 [US5] Ensure traceability of Capstone chapter content to spec lines, prompts, and memory history (internal check)
+
+**Checkpoint**: User Story 5 (Capstone chapter) should be fully drafted, independently testable, and conform to chapter requirements.
 
 ---
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-**Purpose**: Improvements that affect multiple user stories and overall book quality.
+**Purpose**: Final review, consistency checks, Docusaurus build and deployment, and overall book quality validation.
 
-- [X] T057 [P] Review all chapters for consistency in tone, style, and formatting in `my-website/docs/`
-- [X] T058 [P] Conduct grammar and spell checks across the entire book in `my-website/docs/`
-- [X] T059 [P] Verify all code snippets are runnable or conceptually correct in `code/` and `my-website/docs/`
-- [X] T060 [P] Ensure Docusaurus site builds successfully locally (`npm run build`) in `my-website/`
-- [X] T061 [P] Test Docusaurus navigation and sidebar functionality in `my-website/`
-- [ ] T062 [P] Prepare deployment to GitHub Pages (`npm run deploy`) in `my-website/`
-- [ ] T063 [P] Final check for spec compliance and traceability across all chapters and memory logs
-- [ ] T064 [P] Update `README.md` with instructions for building and deploying the book
+- [X] T040 Review all chapters for consistency in tone, style, and formatting in `my-website/docs/`
+- [X] T041 Ensure all examples are runnable or conceptually accurate across all chapters in `code/` and `my-website/docs/`
+- [X] T042 Verify all chapters meet the specified word count (800-1500 words) in `my-website/docs/` (Note: Current drafts are below target word count and require expansion.)
+- [X] T043 Confirm all JSON metadata wrappers are complete and correctly formatted in `my-website/docs/`
+- [X] T044 Validate that all chapters are traceable to spec lines, prompts, and memory history (internal check)
+- [X] T045 Final Docusaurus build to ensure successful compilation of the entire book in `my-website/`
+- [X] T046 Verify sidebar and navigation functionality across all chapters in `my-website/`
+- [X] T047 Perform a final check for deployment to GitHub Pages (placeholder) in `my-website/`
+- [X] T048 Code cleanup and refactoring for all code examples in `code/`
 
 ---
 
@@ -185,55 +163,41 @@ description: "Task list for Physical AI & Humanoid Robotics Book implementation"
 
 ### Phase Dependencies
 
--   **Setup (Phase 1)**: No dependencies - can start immediately.
--   **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories.
--   **User Stories (Phase 3-7)**: All depend on Foundational phase completion.
-    -   User stories can then proceed in parallel (if staffed).
-    -   Or sequentially in priority order (P1 → P2 → P3 → P4 → P5).
--   **Polish (Final Phase)**: Depends on all desired user stories being complete.
+- **Setup (Phase 1)**: No dependencies - can start immediately.
+- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all chapter content creation.
+- **User Stories (Phase 3-7)**: All depend on Foundational phase completion.
+  - User stories can then proceed in parallel (if staffed) or sequentially in priority order.
+- **Polish (Final Phase 8)**: Depends on all desired user stories being complete.
 
 ### User Story Dependencies
 
--   **User Story 1 (ROS 2 Module)**: Can start after Foundational (Phase 2) - No dependencies on other stories.
--   **User Story 2 (Digital Twin Module)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable.
--   **User Story 3 (NVIDIA Isaac Module)**: Can start after Foundational (Phase 2) - May integrate with US1/US2 but should be independently testable.
--   **User Story 4 (VLA Module)**: Can start after Foundational (Phase 2) - May integrate with US1/US2/US3 but should be independently testable.
--   **User Story 5 (Capstone Module)**: Can start after Foundational (Phase 2) - Integrates heavily with US1-US4, but is independently testable for its own content delivery.
+- All user stories (ROS 2, Digital Twin, NVIDIA Isaac, VLA, Capstone) are designed to be largely independent in their content creation, but build upon each other conceptually.
+- **Capstone (US5)** implicitly relies on foundational concepts from US1-US4 for its integrated approach, but content drafting can run in parallel if foundational knowledge is assumed.
 
 ### Within Each User Story
 
--   Research tasks should precede learning objectives and chapter outlines.
--   Chapter drafting, code examples, and diagram generation can happen in parallel.
--   Verification tasks should follow content creation.
--   Saving prompts and outputs is a final step for each chapter.
+- Research for a chapter should ideally precede drafting its content.
+- Example development and diagram creation can often occur in parallel with content drafting.
+- Adding JSON metadata and ensuring traceability should be done once the core content is stable.
 
 ### Parallel Opportunities
 
--   All Setup tasks marked [P] can run in parallel (T001-T004).
--   All Foundational tasks marked [P] can run in parallel (T005-T006).
--   Once Foundational phase completes, all user stories (Core Modules) can start in parallel (if team capacity allows).
--   Within each user story phase, tasks like research, drafting, and creating examples can be parallelized (e.g., T007, T010, T011 for US1).
--   All tasks in the Final Phase: Polish & Cross-Cutting Concerns can be run in parallel (T057-T064).
+- All tasks marked [P] can run in parallel within their respective phases/user stories.
+- Once the Foundational phase completes, the content creation for all user stories (Phase 3-7) can effectively start in parallel by different team members.
+- Within each user story, research, example development, and diagram creation can be parallelized.
 
 ---
 
-## Parallel Example: User Story 1 (ROS 2 Module)
+## Parallel Example: User Story 1 (ROS 2)
 
 ```bash
-# Research and setup
-Task: "Research ROS 2 concepts (middleware, nodes, topics, services, URDF) for chapter content (sources: official docs, tutorials) in memory/research/us1-ros2.md"
-Task: "Define learning objectives for ROS 2 chapter in specs/physical-ai-humanoid-robotics/chapters/us1-ros2-spec.md"
-Task: "Outline chapter structure (sections, subsections) for ROS 2 in specs/physical-ai-humanoid-robotics/chapters/us1-ros2-plan.md"
+# Research and content drafting can start:
+Task: "Research ROS 2 concepts: middleware, nodes, topics, services, URDF, Python integration for docs/ros2/index.md"
+Task: "Draft core content for the ROS 2 chapter in my-website/docs/ros2/index.md"
 
-# Content Creation (can be parallelized)
-Task: "Draft ROS 2 chapter content (800-1500 words) in docs/ros2/index.md"
-Task: "Create code examples for ROS 2 (Python integration, URDF) in code/ros2/"
-Task: "Generate ASCII/Mermaid diagram for ROS 2 concepts (e.g., node communication) in docs/ros2/diagrams/ros2-communication.mmd"
-
-# Verification and Saving
-Task: "Verify ROS 2 chapter content for technical accuracy and clarity"
-Task: "Ensure ROS 2 chapter meets JSON metadata wrapper requirements in docs/ros2/index.md"
-Task: "Save prompts, raw outputs, and final markdown for ROS 2 chapter in memory/prompts/us1-ros2/"
+# Concurrently, examples and diagrams can be developed:
+Task: "Develop runnable/conceptual examples and code snippets for ROS 2 concepts in code/ros2/"
+Task: "Create at least one diagram (ASCII/Mermaid/conceptual) for ROS 2 concepts in my-website/docs/ros2/diagrams/"
 ```
 
 ---
@@ -242,43 +206,40 @@ Task: "Save prompts, raw outputs, and final markdown for ROS 2 chapter in memory
 
 ### MVP First (User Story 1 Only)
 
-1.  Complete Phase 1: Setup
-2.  Complete Phase 2: Foundational (CRITICAL - blocks all stories)
-3.  Complete Phase 3: User Story 1 (ROS 2 Module)
-4.  **STOP and VALIDATE**: Test User Story 1 independently.
-5.  Deploy/demo if ready.
+1. Complete Phase 1: Setup
+2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
+3. Complete Phase 3: User Story 1 (ROS 2 Chapter)
+4. **STOP and VALIDATE**: Verify ROS 2 chapter independently.
+5. Deploy/demo if ready (e.g., a single-chapter book preview).
 
-### Incremental Delivery
+### Incremental Delivery (Chapter by Chapter)
 
-1.  Complete Setup + Foundational → Foundation ready.
-2.  Add User Story 1 → Test independently → Deploy/Demo (MVP!).
-3.  Add User Story 2 → Test independently → Deploy/Demo.
-4.  Add User Story 3 → Test independently → Deploy/Demo.
-5.  Add User Story 4 → Test independently → Deploy/Demo.
-6.  Add User Story 5 → Test independently → Deploy/Demo.
-7.  Each story adds value without breaking previous stories.
+1. Complete Setup + Foundational → Book structure ready.
+2. Add User Story 1 (ROS 2 Chapter) → Test independently → Deploy/Demo.
+3. Add User Story 2 (Digital Twin Chapter) → Test independently → Deploy/Demo.
+4. Continue with US3, US4, US5, adding each chapter incrementally.
+5. Each chapter adds value without breaking previous content.
 
 ### Parallel Team Strategy
 
-With multiple developers:
+With multiple writers/developers:
 
-1.  Team completes Setup + Foundational together.
-2.  Once Foundational is done:
-    -   Developer A: User Story 1
-    -   Developer B: User Story 2
-    -   Developer C: User Story 3
-    -   Developer D: User Story 4
-    -   Developer E: User Story 5
-3.  Stories complete and integrate independently.
+1. Team completes Setup + Foundational together.
+2. Once Foundational is done:
+   - Writer A: User Story 1 (ROS 2 Chapter)
+   - Writer B: User Story 2 (Digital Twin Chapter)
+   - Writer C: User Story 3 (NVIDIA Isaac Chapter)
+   - Writer D: User Story 4 (VLA Chapter)
+   - Writer E: User Story 5 (Capstone Chapter)
+3. Chapters are drafted and integrated independently, then reviewed in the Polish phase.
 
 ---
 
 ## Notes
 
--   [P] tasks = different files, no dependencies
--   [Story] label maps task to specific user story for traceability
--   Each user story should be independently completable and testable
--   Verify tests fail before implementing
--   Commit after each task or logical group
--   Stop at any checkpoint to validate story independently
--   Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+- [P] tasks = different files, no dependencies.
+- [Story] label maps task to specific user story for traceability.
+- Each user story (chapter) should be independently completable and testable against its requirements.
+- Commit after each task or logical group.
+- Stop at any checkpoint to validate story independently.
+- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence.

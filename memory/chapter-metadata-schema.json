@@ -1,0 +1,7 @@
+{
+  "filename": "NN-chapter-slug.md",
+  "title": "Chapter Title",
+  "sidebar_label": "Chapter Title",
+  "spec_reference": ["spec:section-id"],
+  "content": "<cleaned Markdown>"
+}

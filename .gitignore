@@ -12,6 +12,8 @@ __pycache__/
 .venv/
 venv/
 *.log
+dist/
+*.egg-info/
 
 # C#
 bin/
@@ -24,3 +26,5 @@ packages/
 .DS_Store
 *.tmp
 .vscode/
+.idea/
+*.swp
